@@ -1,0 +1,9 @@
+[component]
+name = "proxy-manager"
+description = "System proxy configuration"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "networking"
+provides = ["http-proxy", "https-proxy", "socks-proxy", "app-proxy"]
+depends = []
+entrypoint = "sigmaos-proxy-manager"
