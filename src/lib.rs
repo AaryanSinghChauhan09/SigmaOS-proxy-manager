@@ -79,13 +79,20 @@ impl ProxyManager {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for pr in p.proxies { proxies.insert(pr.id.clone(), pr); }
+                for pr in p.proxies {
+                    proxies.insert(pr.id.clone(), pr);
+                }
                 system_proxy = p.system_proxy;
                 app_proxies = p.app_proxies;
             }
         }
 
-        Ok(Self { proxies, system_proxy, app_proxies, state_path })
+        Ok(Self {
+            proxies,
+            system_proxy,
+            app_proxies,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), ProxyError> {
@@ -95,8 +102,14 @@ impl ProxyManager {
             system_proxy: &'a Option<String>,
             app_proxies: &'a HashMap<String, String>,
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { proxies: self.proxies.values().collect(), system_proxy: &self.system_proxy, app_proxies: &self.app_proxies };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            proxies: self.proxies.values().collect(),
+            system_proxy: &self.system_proxy,
+            app_proxies: &self.app_proxies,
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -106,7 +119,9 @@ impl ProxyManager {
     }
 
     pub fn remove_proxy(&mut self, id: &str) -> Result<(), ProxyError> {
-        self.proxies.remove(id).ok_or_else(|| ProxyError::ProxyNotFound(id.to_string()))?;
+        self.proxies
+            .remove(id)
+            .ok_or_else(|| ProxyError::ProxyNotFound(id.to_string()))?;
         if self.system_proxy.as_ref() == Some(&id.to_string()) {
             self.system_proxy = None;
         }
@@ -192,7 +207,10 @@ mod tests {
         let path = temp_dir.path().join("proxy-manager.json");
         let mut mgr = ProxyManager::new(path).unwrap();
         mgr.set_app_proxy("firefox".to_string(), "http-proxy".to_string());
-        assert_eq!(mgr.app_proxies.get("firefox"), Some(&"http-proxy".to_string()));
+        assert_eq!(
+            mgr.app_proxies.get("firefox"),
+            Some(&"http-proxy".to_string())
+        );
     }
 
     #[test]

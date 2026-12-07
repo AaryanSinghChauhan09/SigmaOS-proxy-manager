@@ -30,7 +30,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add" => {
-            if args.len() < 5 { eprintln!("Usage: {} add <id> <host> <port> [kind]", args[0]); process::exit(1); }
+            if args.len() < 5 {
+                eprintln!("Usage: {} add <id> <host> <port> [kind]", args[0]);
+                process::exit(1);
+            }
             let proxy = Proxy {
                 id: args[2].clone(),
                 kind: parse_kind(args.get(5).unwrap_or(&"http".to_string())),
@@ -46,24 +49,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Proxy added");
         }
         "remove" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove <id>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_proxy(&args[2])?;
             mgr.save()?;
             println!("Proxy removed");
         }
         "list" => {
             for p in mgr.proxies.values() {
-                println!("{} {:?}://{}:{} - enabled: {}", p.id, p.kind, p.host, p.port, p.enabled);
+                println!(
+                    "{} {:?}://{}:{} - enabled: {}",
+                    p.id, p.kind, p.host, p.port, p.enabled
+                );
             }
         }
         "set-system" => {
-            if args.len() < 3 { eprintln!("Usage: {} set-system <proxy-id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} set-system <proxy-id>", args[0]);
+                process::exit(1);
+            }
             mgr.set_system_proxy(&args[2])?;
             mgr.save()?;
             println!("System proxy set");
         }
         "set-app" => {
-            if args.len() < 4 { eprintln!("Usage: {} set-app <app-id> <proxy-id>", args[0]); process::exit(1); }
+            if args.len() < 4 {
+                eprintln!("Usage: {} set-app <app-id> <proxy-id>", args[0]);
+                process::exit(1);
+            }
             mgr.set_app_proxy(args[2].clone(), args[3].clone());
             mgr.save()?;
             println!("App proxy set");
