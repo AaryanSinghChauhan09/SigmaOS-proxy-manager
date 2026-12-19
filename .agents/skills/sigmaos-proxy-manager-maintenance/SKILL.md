@@ -1,6 +1,6 @@
 ---
 name: sigmaos-proxy-manager-maintenance
-description: Maintain SigmaOS-proxy-manager (system): System proxy configuration
+description: "Maintain SigmaOS-proxy-manager (system): System proxy configuration"
 ---
 
 # SigmaOS-proxy-manager Maintenance & Parity Skill
