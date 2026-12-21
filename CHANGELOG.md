@@ -1,12 +1,13 @@
 # Changelog
 
-All notable changes to `SigmaOS-proxy-manager` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: System proxy configuration
+- Add CONTRIBUTING.md (2026-12-02, `1f8812d`)
+- implement proxy-manager (2026-11-30, `19d9626`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `450a831`)
+- satisfy clippy -D warnings gate (2026-12-07, `d128c89`)
