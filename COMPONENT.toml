@@ -7,3 +7,6 @@ category = "networking"
 provides = ["http-proxy", "https-proxy", "socks-proxy", "app-proxy"]
 depends = []
 entrypoint = "sigmaos-proxy-manager"
+
+[maturity]
+status = "implemented"
