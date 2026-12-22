@@ -8,5 +8,9 @@ provides = ["http-proxy", "https-proxy", "socks-proxy", "app-proxy"]
 depends = []
 entrypoint = "sigmaos-proxy-manager"
 
+[contract]
+provides = ["sigmaos-proxy-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"

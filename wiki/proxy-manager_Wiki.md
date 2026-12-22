@@ -6,7 +6,7 @@ System proxy configuration
 
 SigmaOS-proxy-manager is a SigmaOS component. **Category:** networking
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-proxy-manager`
 
 **Depends on:** (none)
 
