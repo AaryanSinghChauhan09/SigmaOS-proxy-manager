@@ -24,6 +24,6 @@ sigmaos-proxy-manager path
 
 ## See Also
 
-- [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config)
-- [SigmaOS-vpn-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-vpn-manager)
-- [SigmaOS-web-proxy](https://github.com/AaryanSinghChauhan09/SigmaOS-web-proxy)
+- [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config) — SigmaOS network configuration for hosts, DNS, and network interfaces
+- [SigmaOS-vpn-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-vpn-manager) — VPN profile and connection management
+- [SigmaOS-web-proxy](https://github.com/AaryanSinghChauhan09/SigmaOS-web-proxy) — SigmaOS web proxy manager
