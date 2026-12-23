@@ -4,7 +4,7 @@ description = "System proxy configuration"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "networking"
+category = "Web Services"
 entrypoint = "sigmaos-proxy-manager"
 
 [contract]
